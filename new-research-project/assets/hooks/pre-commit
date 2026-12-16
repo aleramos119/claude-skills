@@ -1,0 +1,35 @@
+#!/bin/sh
+# Guardrails: refuse a commit that breaks the project's structural rules.
+#
+# Runs only the fast, static guardrail tests (they parse files, execute nothing),
+# so a commit costs about a second. The numerical tests in Code/tests/ are not
+# run here: they can be slow, and a commit hook that takes minutes gets bypassed.
+#
+#   test_experiments_config_driven.py  run scripts read every constant from
+#                                      their YAML; exp_<ID>s are globally unique
+#   test_method_registry.py            a `tested` method names an existing
+#                                      verification test
+#
+# Python: $PYTHON if set, else python3. Bypass (deliberately, rarely):
+#   git commit --no-verify
+# Tracked copy: Code/run/git-hooks/pre-commit. Reinstall: Code/run/install_hooks.sh
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+PY=${PYTHON:-python3}
+
+tests=""
+for t in Code/tests/test_experiments_config_driven.py Code/tests/test_method_registry.py; do
+    [ -f "$t" ] && tests="$tests $t"
+done
+[ -z "$tests" ] && exit 0
+
+# shellcheck disable=SC2086
+"$PY" -m pytest -q -x -p no:cacheprovider $tests
+status=$?
+if [ $status -ne 0 ]; then
+    echo "" >&2
+    echo "pre-commit: guardrail tests failed, commit refused. Fix what the test" >&2
+    echo "reports (see CLAUDE.md). Bypass only deliberately: git commit --no-verify" >&2
+fi
+exit $status

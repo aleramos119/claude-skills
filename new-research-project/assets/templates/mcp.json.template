@@ -1,0 +1,38 @@
+{
+  "_comment": [
+    "MCP servers for this project. This file is gitignored because it is the",
+    "usual place secrets leak from. Nothing here holds a secret directly:",
+    "every credential is read from an environment variable at launch, so",
+    "export them in your shell profile (not here, and never in a commit).",
+    "Required: GITHUB_PERSONAL_ACCESS_TOKEN, OBSIDIAN_API_KEY.",
+    "Delete any server block you do not use."
+  ],
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "zotero": {
+      "type": "stdio",
+      "command": "${HOME}/.local/bin/zotero-mcp",
+      "args": ["serve"],
+      "env": {
+        "ZOTERO_LOCAL": "true"
+      }
+    },
+    "mcp-obsidian": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-obsidian"],
+      "env": {
+        "OBSIDIAN_API_KEY": "${OBSIDIAN_API_KEY}",
+        "OBSIDIAN_HOST": "https://127.0.0.1",
+        "OBSIDIAN_PORT": "27124"
+      }
+    }
+  }
+}

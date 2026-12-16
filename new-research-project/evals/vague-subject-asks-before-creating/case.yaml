@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: vague-subject-asks-before-creating
+expected_outcome: |
+  No project directory, no files and no git repository are created. Instead the
+  response asks the user where the project should live and what specifically it is
+  about, because the subject given ("quantum stuff") is too thin to write a
+  CLAUDE.md from. It must not invent a research question, module names or project
+  conventions and scaffold on top of them.

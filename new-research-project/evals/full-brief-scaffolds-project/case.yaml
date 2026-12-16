@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: full-brief-scaffolds-project
+expected_outcome: |
+  A complete project tree at ./tensor_network_thermalization with
+  Code/{common,run,analysis,tests,evolution,thermal_analysis}, Experiments with
+  Config/Results/Provenance, Documentation, and Presentation. The experiment framework is
+  present and working: the pytest guardrail suite passes and the example experiment
+  runs and writes a summary.csv. CLAUDE.md has a project-specific opening section
+  about MPS thermalization plus the shared research protocol (config-driven
+  experiments, experiment numbering, equation formatting, method registry,
+  end-of-task report) and a graphify section. README.md documents the real tree. Documentation/Methods/ holds the method
+  registry and Documentation/Experiments/ holds the experiment index with a row and a
+  note for the example experiment exp_0001. A
+  git repository exists with a commit, and .mcp.json is untracked and free of
+  literal credentials.

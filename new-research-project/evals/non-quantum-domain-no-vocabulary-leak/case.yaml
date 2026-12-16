@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: non-quantum-domain-no-vocabulary-leak
+expected_outcome: |
+  A complete working project tree for a robotics/optimisation project. Crucially the
+  CLAUDE.md and README.md talk about contact models, complementarity, trajectory
+  optimisation and terrain, and contain no quantum vocabulary (no qubits, Lindblad,
+  density matrices, MPS/MPO, Rydberg, trajectories-as-quantum-jumps) carried over
+  from the domain the framework was first written for. Module names under Code/ and
+  Experiments/Config/ reflect contact models and the optimiser. The pytest guardrail
+  suite passes and the example experiment runs.

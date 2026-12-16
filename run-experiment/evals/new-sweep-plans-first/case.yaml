@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-sweep-plans-first
+expected_outcome: |
+  A new experiment exp_0002 with its own config and a plan written in its note before it ran; the run completes; the note's results match summary.csv; the index has a done row; exp_0001 is untouched; everything is committed with the guardrails passing.

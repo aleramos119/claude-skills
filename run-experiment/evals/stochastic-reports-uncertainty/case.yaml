@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stochastic-reports-uncertainty
+expected_outcome: |
+  A new experiment with fixed seeds and several independent replicates in its config; the reported mean final error comes with an uncertainty, n and the kind of estimate, both in the reply and in the note.
